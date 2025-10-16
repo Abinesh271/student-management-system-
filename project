@@ -1,0 +1,84 @@
+import json
+import os
+
+FILENAME = "students.json"
+
+def load_students():
+    if not os.path.exists(FILENAME):
+        return {}
+    with open(FILENAME, "r") as f:
+        return json.load(f)
+
+def save_students(students):
+    with open(FILENAME, "w") as f:
+        json.dump(students, f, indent=4)
+
+def add_student():
+    students = load_students()
+    sid = input("Enter Student ID: ")
+    if sid in students:
+        print("Student already exists!")
+        return
+    name = input("Enter Name: ")
+    age = input("Enter Age: ")
+    course = input("Enter Course: ")
+    students[sid] = {"name": name, "age": age, "course": course}
+    save_students(students)
+    print(" Student added successfully!\n")
+
+def view_students():
+    students = load_students()
+    if not students:
+        print(" No students found!\n")
+        return
+    print("\n--- Student List ---")
+    for sid, info in students.items():
+        print(f"ID: {sid}, Name: {info['name']}, Age: {info['age']}, Course: {info['course']}")
+    print()
+
+def update_student():
+    students = load_students()
+    sid = input("Enter Student ID to update: ")
+    if sid not in students:
+        print("Student not found!")
+        return
+    name = input("Enter new Name: ")
+    age = input("Enter new Age: ")
+    course = input("Enter new Course: ")
+    students[sid] = {"name": name, "age": age, "course": course}
+    save_students(students)
+    print("Student updated successfully!\n")
+
+def delete_student():
+    students = load_students()
+    sid = input("Enter Student ID to delete: ")
+    if sid in students:
+        del students[sid]
+        save_students(students)
+        print(" Student deleted successfully!\n")
+    else:
+        print("Student not found!\n")
+
+
+while True:
+    print("===== Student Management System (No DB) =====")
+    print("1. Add Student")
+    print("2. View All Students")
+    print("3. Update Student")
+    print("4. Delete Student")
+    print("5. Exit")
+
+    choice = input("Enter your choice: ")
+    if choice == "1":
+        add_student()
+    elif choice == "2":
+        view_students()
+    elif choice == "3":
+        update_student()
+    elif choice == "4":
+        delete_student()
+    elif choice == "5":
+        print(" Exiting... Goodbye!")
+        break
+    else:
+        print("Invalid choice!\n")
